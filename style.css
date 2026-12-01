@@ -2117,10 +2117,66 @@ header address {
   box-shadow: 0 0 26px rgba(57, 242, 160, 0.11);
 }
 
+/* Personal project titles sit directly above their images. */
+#projects .project-personal {
+  grid-template-columns: 1fr 1.15fr;
+  grid-template-areas: "heading details" "image details";
+  align-items: stretch;
+}
+
+#projects .project-personal:nth-child(even) {
+  grid-template-columns: 1.15fr 1fr;
+  grid-template-areas: "details heading" "details image";
+}
+
+#projects .project-personal > .project-heading {
+  grid-area: heading;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  align-self: end;
+}
+
+#projects .project-personal > img {
+  grid-area: image;
+}
+
+#projects .project-personal > .project-details {
+  grid-area: details;
+  align-self: center;
+}
+
+#projects .project-heading h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+  color: var(--text-1);
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  transition: color var(--transition);
+}
+
+#projects .project-personal:hover .project-heading h3 {
+  color: var(--accent);
+}
+
 @media (max-width: 768px) {
   #projects .project {
     padding: 24px;
     margin-bottom: 24px;
+  }
+
+  #projects .project-personal,
+  #projects .project-personal:nth-child(even) {
+    grid-template-columns: 1fr;
+    grid-template-areas: "heading" "image" "details";
+    gap: 24px;
+  }
+
+  #projects .project-personal > .project-heading,
+  #projects .project-personal > .project-details {
+    align-self: stretch;
   }
 }
 
